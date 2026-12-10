@@ -6,11 +6,11 @@ Version: 2.3.3
 Author: a3rev Software
 Author URI: https://a3rev.com/
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Text Domain: woo-widget-product-slideshow
 Domain Path: /languages
 WC requires at least: 6.0
-WC tested up to: 10.6
+WC tested up to: 11.3
 License: GPLv2 or later
 
 	WooCommerce Widget Product Slider Lite plugin.
