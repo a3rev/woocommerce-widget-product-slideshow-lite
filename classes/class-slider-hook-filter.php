@@ -115,7 +115,7 @@ class Hook_Filter
 	}
 
 	public static function admin_sidebar_menu_css() {
-		wp_enqueue_style( 'a3rev-wc-product-slider-admin-sidebar-menu-style', WC_PRODUCT_SLIDER_CSS_URL . '/admin_sidebar_menu.css' );
+		wp_enqueue_style( 'a3rev-wc-product-slider-admin-sidebar-menu-style', WC_PRODUCT_SLIDER_CSS_URL . '/admin_sidebar_menu.css', array(), WC_PRODUCT_SLIDER_VERSION );
 	}
 
 	public static function plugin_extra_links($links, $plugin_name) {
