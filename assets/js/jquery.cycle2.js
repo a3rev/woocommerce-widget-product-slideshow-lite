@@ -10,6 +10,9 @@
 
 var version = '2.1.6';
 
+// keep the auto start of another copy of Cycle2 on the page, if any
+var autoSelector = $.fn.cycle && $.fn.cycle.defaults && $.fn.cycle.defaults.autoSelector;
+
 $.fn.cycle = function( options ) {
     // fix mistakes with the ready state
     var o;
@@ -658,7 +661,7 @@ $.fn.cycle.transitions = {
 // @see: http://jquery.malsup.com/cycle2/api
 $.fn.cycle.defaults = {
     allowWrap:        true,
-    autoSelector:     '.cycle-slideshow[data-cycle-auto-init!=false]',
+    autoSelector:     autoSelector || '.cycle-slideshow[a3-slider][data-cycle-auto-init!=false]',
     delay:            0,
     easing:           null,
     fx:              'fade',
@@ -1037,8 +1040,8 @@ $.extend( c2.API, {
 
 });
 
-// listen for clicks on elements with data-cycle-cmd attribute
-$(document).on('click.cycle', '[data-cycle-cmd]', function(e) {
+// listen for clicks on the slider controls, they have data-cycle-cmd and onclick attributes
+$(document).on('click.cycle', '[data-cycle-cmd][onclick]', function(e) {
     // issue cycle command
     e.preventDefault();
     var el = $(this);

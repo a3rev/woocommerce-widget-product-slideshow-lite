@@ -50,7 +50,7 @@ class Legacy_API {
 		
 		$slider_query_string = isset( $_REQUEST['slider_id'] ) ? base64_decode( sanitize_text_field( wp_unslash( $_REQUEST['slider_id'] ) ) ) : '';
 		$slider_settings = array();
-		if ( isset( $_REQUEST['slider_settings'] ) ) $slider_settings = array_map( 'sanitize_text_field', wp_unslash( $_REQUEST['slider_settings'] ) );
+		if ( isset( $_REQUEST['slider_settings'] ) ) $slider_settings = array_map( 'sanitize_text_field', (array) wp_unslash( $_REQUEST['slider_settings'] ) );
 
 		$slider_data = array();
 		parse_str( $slider_query_string, $slider_data );
@@ -61,7 +61,10 @@ class Legacy_API {
 
 		if ( isset( $_POST['slider_lang'] ) ) $slider_lang = sanitize_text_field( wp_unslash( $_POST['slider_lang'] ) );
 
-		$product_results = $this->get_products_cat( $category_id, $filter_type, 'date', $number_products, 0, $slider_lang );
+		$product_results = array();
+		if ( $category_id > 0 ) {
+			$product_results = $this->get_products_cat( $category_id, $filter_type, 'date', $number_products, 0, $slider_lang );
+		}
 		
 		$image_size = 'woocommerce_thumbnail';
 		
@@ -103,7 +106,7 @@ class Legacy_API {
 					'img_srcset'    => $img_srcset,
 					'img_sizes'     => $img_sizes,
 					'index_product' => $index_product,
-					'img_alt'       => $alt
+					'img_alt'       => esc_attr( $alt )
 				);
 
 				if ( isset( $slider_settings['skin_type'] ) ) {
@@ -160,7 +163,7 @@ class Legacy_API {
 			$product_ids_featured = $this->lang_object_ids( $product_ids_featured, 'product', $current_lang );
 		}
 
-		$args['post__in'] = $product_ids_featured;
+		$args['post__in'] = array_merge( array( 0 ), $product_ids_featured );
 
 		return $args;
 	}
@@ -176,7 +179,7 @@ class Legacy_API {
 			$product_ids_on_sale = $this->lang_object_ids( $product_ids_on_sale, 'product', $current_lang );
 		}
 
-		$args['post__in'] = $product_ids_on_sale;
+		$args['post__in'] = array_merge( array( 0 ), $product_ids_on_sale );
 
 		return $args;
 	}
@@ -189,7 +192,7 @@ class Legacy_API {
 		$meta_tax_query[] = array(
 			'taxonomy' => 'product_visibility',
 			'field'    => 'slug',
-			'terms'    => array( 'outofstock' ),
+			'terms'    => array( 'outofstock', 'exclude-from-catalog' ),
 			'operator' => 'NOT IN',
 		);
 
@@ -205,7 +208,8 @@ class Legacy_API {
 			'orderby'		=> $orderby,
 			'order'			=> 'DESC',
 			'post_type'		=> 'product',
-			'post_status'	=> 'publish'
+			'post_status'	=> 'publish',
+			'has_password'	=> false
 		);
 
 		$meta_query = array();

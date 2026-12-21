@@ -83,6 +83,7 @@ class Slider extends \WP_Widget
 		$slider_id .= '&category_id='.$category_id;
 		$slider_id .= '&filter_type='.$filter_type;
 		$category_link = get_term_link( (int) $category_id, 'product_cat');
+		if ( is_wp_error( $category_link ) ) $category_link = '';
 		
 		$slider_id .= '&skin_type=widget';
 		$slider_id .= '&number_products='.$number_products;
