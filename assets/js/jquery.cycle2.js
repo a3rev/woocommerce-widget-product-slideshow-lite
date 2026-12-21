@@ -1040,14 +1040,13 @@ $.extend( c2.API, {
 
 });
 
-// listen for clicks on the slider controls, they have data-cycle-cmd and onclick attributes
-$(document).on('click.cycle', '[data-cycle-cmd][onclick]', function(e) {
-    // issue cycle command
+// listen for clicks on the pause and play controls of a slider
+$(document).on('click.cycle', '[data-cycle-cmd]', function(e) {
+    var command = $(this).data('cycle-cmd');
+    if ( command !== 'pause' && command !== 'resume' )
+        return;
     e.preventDefault();
-    var el = $(this);
-    var command = el.data('cycle-cmd');
-    var context = el.data('cycle-context') || '.cycle-slideshow';
-    $(context).cycle(command, el.data('cycle-arg'));
+    $(document).find( $(this).data('cycle-context') || '.cycle-slideshow' ).cycle( command );
 });
 
 

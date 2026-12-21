@@ -100,7 +100,7 @@ $(function(){
 			this.slider_id = this.$el.data('slider-id');
 			this.slider_settings = this.$el.data('slider-settings');
 			this.sliders_localStorage = new Backbone.LocalStorage( wc_product_sliders_localStorage );
-			this.slider = this.$('.wc-product-slider');
+			this.slider = this.$('div.wc-product-slider');
 			this.slider_container = this.slider.parents('.wc-product-slider-' + this.slider_skin_type + '-skin-container');
 
 			this.sliderIsVisible = false;
@@ -329,7 +329,7 @@ $(function(){
 				function a3_product_slider_callCycleLazy( slideID ) {
 					$('#' + slideID ).imagesLoaded().done( function( instance ) {
 						//console.log('all images of this slider successfully loaded');
-						$( slider_selector + '#' + slideID ).children('.wc-product-slider').cycle();
+						$( slider_selector + '#' + slideID ).children('div.wc-product-slider').cycle();
 						a3_product_slider_removeLazyOverlay( slideID );
 					});
 				}
