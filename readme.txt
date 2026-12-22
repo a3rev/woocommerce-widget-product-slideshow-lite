@@ -96,13 +96,15 @@ You can use this plugin only when you have installed the WooCommerce plugin.
 == Changelog ==
 
 = 2.3.4 - 2026/12/22 =
-* This maintenance release has security hardening - please run this update now. If your site has a page cache, clear it after the update
+* This maintenance release has security hardening plus compatibility with WordPress 7.2 and WooCommerce 11.4 - please run this update now. If your site has a page cache, clear it after the update
 * Security - Tightened input and permission checks, and escaped output
 * Fix - Products with the catalog visibility Hidden or Search results only, and password protected products, no longer show in sliders
 * Fix - A slider for a category that has been deleted no longer stops the page from loading
 * Fix - A Featured or On Sale slider is empty when there are no such products, instead of showing all products
 * Fix - An apostrophe in a translated link text no longer stops the slider
 * Tweak - Products without an image load faster
+* Tweak - Tested for compatibility with WordPress 7.2
+* Tweak - Tested for compatibility with WooCommerce 11.4
 
 = 2.3.3 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
