@@ -95,7 +95,7 @@ You can use this plugin only when you have installed the WooCommerce plugin.
 
 == Changelog ==
 
-= 2.3.4 - 2026/12/21 =
+= 2.3.4 - 2026/12/22 =
 * This maintenance release has security hardening - please run this update now. If your site has a page cache, clear it after the update
 * Security - Tightened input and permission checks, and escaped output
 * Fix - Products with the catalog visibility Hidden or Search results only, and password protected products, no longer show in sliders
