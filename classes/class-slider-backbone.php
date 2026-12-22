@@ -47,6 +47,7 @@ class Backbone
 				'enable_cache'   => $wc_product_slider_global_settings['wc_carousel_slider_allow_cache'],
 				'cache_timeout'  => $wc_product_slider_global_settings['wc_carousel_slider_cache_timeout'],
 				'slider_lang'    => $current_lang,
+				'slider_mark'    => 1,
 			) )
 		);
 	}
@@ -71,7 +72,7 @@ class Backbone
 			{{ item_title_html += '<div class="cycle-product-price">'+ product_price +'</div>'; }}
 		{{ } }}
 		<?php if ( $wc_product_slider_widget_skin_settings['enable_product_link'] == 1 ) { ?>
-		{{ var cycle_desc = '<a class="cycle-product-linked" href="' + item_link + '"><?php echo trim( $wc_product_slider_widget_skin_settings['product_link_text'] ) ; ?></a>'; }}
+		{{ var cycle_desc = '<a class="cycle-product-linked" href="' + item_link + '"><?php echo esc_js( trim( $wc_product_slider_widget_skin_settings['product_link_text'] ) ); ?></a>'; }}
 		<?php } ?>
 		<?php echo apply_filters( 'a3_lazy_load_images', str_replace( array("\r\n", "\r", "\n"), '', '<img class="cycle-wc-product-image"
 			data-cycle-number="{{= index_product }}"
@@ -102,10 +103,10 @@ class Backbone
 		{{ } }}
 		{{ var category_tag_link = ''; }}
 		{{ if ( category_link != '' ) { }}
-			{{ category_tag_link = '<div class="cycle-mobile-skin-category-linked-container"><a class="cycle-category-linked" href="' + category_link + '"><?php echo __( 'View all Products in this Category', 'woo-widget-product-slideshow' ); ?></a></div>'; }}
+			{{ category_tag_link = '<div class="cycle-mobile-skin-category-linked-container"><a class="cycle-category-linked" href="' + category_link + '"><?php echo esc_js( __( 'View all Products in this Category', 'woo-widget-product-slideshow' ) ); ?></a></div>'; }}
 		{{ } }}
 		{{ if ( tag_link != '' ) { }}
-			{{ category_tag_link = '<div class="cycle-mobile-skin-tag-linked-container"><a class="cycle-tag-linked" href="' + tag_link + '"><?php echo __( 'View all Products in this Tag', 'woo-widget-product-slideshow' ); ?></a></div>'; }}
+			{{ category_tag_link = '<div class="cycle-mobile-skin-tag-linked-container"><a class="cycle-tag-linked" href="' + tag_link + '"><?php echo esc_js( __( 'View all Products in this Tag', 'woo-widget-product-slideshow' ) ); ?></a></div>'; }}
 		{{ } }}
 		{{ if ( is_used_mobile_skin == 'true' ) { }}
 			<?php echo apply_filters( 'a3_lazy_load_images', str_replace( array("\r\n", "\r", "\n"), '', '<img class="cycle-wc-product-image"
