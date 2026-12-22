@@ -103,12 +103,16 @@ class Functions
 
 	/**
 	 * Return the effect name as Cycle2 expects it. Matches any letter case,
-	 * so a value saved in lower case ('scrollhorz') still works. Anything
-	 * not in the list gives 'fade'.
+	 * so a value saved in lower case ('scrollhorz') still works.
 	 */
 	public static function get_valid_transition( $effect = '' ) {
+		if ( ! is_scalar( $effect ) ) {
+			return 'fade';
+		}
+
+		$effect = strtolower( (string) $effect );
 		foreach ( array_keys( self::slider_transitions_list() ) as $effect_key ) {
-			if ( strtolower( $effect_key ) === strtolower( (string) $effect ) ) {
+			if ( strtolower( $effect_key ) === $effect ) {
 				return $effect_key;
 			}
 		}
