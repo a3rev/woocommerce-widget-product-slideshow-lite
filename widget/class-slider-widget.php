@@ -114,7 +114,7 @@ class Slider extends \WP_Widget
 
 		if ( isset( $new_instance['category_id'] ) ) $instance['category_id'] = (int) $new_instance['category_id'];
 		if ( isset( $new_instance['filter_type'] ) ) $instance['filter_type'] = sanitize_key( $new_instance['filter_type'] );
-		if ( isset( $new_instance['widget_effect'] ) ) $instance['widget_effect'] = sanitize_key( $new_instance['widget_effect'] );
+		if ( isset( $new_instance['widget_effect'] ) ) $instance['widget_effect'] = WCPSlider\Functions::get_valid_transition( $new_instance['widget_effect'] );
 		if ( isset( $new_instance['slider_auto_scroll'] ) ) $instance['slider_auto_scroll'] = sanitize_key( $new_instance['slider_auto_scroll'] );
 		if ( isset( $new_instance['effect_delay'] ) ) $instance['effect_delay'] = (int) $new_instance['effect_delay'];
 		if ( isset( $new_instance['effect_timeout'] ) ) $instance['effect_timeout'] = (int) $new_instance['effect_timeout'];
@@ -147,6 +147,7 @@ class Slider extends \WP_Widget
 		extract( $instance );
 		
 		$title = esc_attr( $title );
+		$widget_effect = WCPSlider\Functions::get_valid_transition( $widget_effect );
 		$number_products = intval( $number_products );
 		if ( $number_products < 0 ) $number_products = -1;
 		
