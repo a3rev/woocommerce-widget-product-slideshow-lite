@@ -101,6 +101,25 @@ class Functions
 		return $arr_effect;
 	}
 
+	/**
+	 * Return the effect name as Cycle2 expects it. Matches any letter case,
+	 * so a value saved in lower case ('scrollhorz') still works.
+	 */
+	public static function get_valid_transition( $effect = '' ) {
+		if ( ! is_scalar( $effect ) ) {
+			return 'fade';
+		}
+
+		$effect = strtolower( (string) $effect );
+		foreach ( array_keys( self::slider_transitions_list() ) as $effect_key ) {
+			if ( strtolower( $effect_key ) === $effect ) {
+				return $effect_key;
+			}
+		}
+
+		return 'fade';
+	}
+
 	public static function card_slider_transitions_list () {
 		$arr_effect = array(
 			'fade'			=> __( 'Fade', 'woo-widget-product-slideshow' ),
@@ -114,7 +133,7 @@ class Functions
 
 	public static function get_slider_transition( $slider_transition_effect = '', $slider_settings = array() ) {
 
-		$fx = $slider_transition_effect;
+		$fx = self::get_valid_transition( $slider_transition_effect );
 		$transition_attributes = '';
 		$timeout = (int) $slider_settings['effect_timeout'] * 1000;
 		$delay = (int) $slider_settings['effect_delay'] * 1000;

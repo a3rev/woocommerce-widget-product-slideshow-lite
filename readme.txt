@@ -4,7 +4,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WooCommerce widgets, WooCommerce, WooCommerce widget product slideshow, WooCommerce Product images, woothemes, wordpress ecommerce
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -94,6 +94,10 @@ You can use this plugin only when you have installed the WooCommerce plugin.
 
 
 == Changelog ==
+
+= 2.3.5 - 2026/12/23 =
+* This maintenance release fixes the slider effects
+* Fix - The Scroll and Flip effects work again. Since version 2.3.2 they showed as a fade. Sliders saved in that time work again without being saved again
 
 = 2.3.4 - 2026/12/22 =
 * This maintenance release has security hardening plus compatibility with WordPress 7.2 and WooCommerce 11.4 - please run this update now. If your site has a page cache, clear it after the update
